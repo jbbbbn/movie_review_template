@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f4f1">
+  <title>Schede Film</title>
+  <meta name="description" content="Stampa una scheda A4 per recensire a penna i film che hai visto.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=29">
+  <script src="config.js" onerror="window.TMDB_API_KEY = window.TMDB_API_KEY || ''"></script>
+  <script src="piattaforme.js?v=29"></script>
+</head>
+<body>
+
+<div class="app">
+  <aside class="panel">
+    <header class="brand">
+      <h1>Schede Film</h1>
+      <p>Scegli un film, stampa la scheda, scrivi la recensione a penna.</p>
+    </header>
+
+    <!-- Chiave API, solo se manca config.js -->
+    <section class="step" id="step-key" hidden>
+      <div class="step-head static"><span class="num">!</span><span class="step-title">Chiave TMDB</span></div>
+      <div class="step-body">
+        <p class="hint">Incolla la tua chiave API v3 di TMDB. Resta salvata solo in questo browser.</p>
+        <div class="row">
+          <input id="key-input" type="password" placeholder="Chiave API v3" autocomplete="off">
+          <button id="key-save" class="btn">Salva</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" id="step-search">
+      <button type="button" class="step-head"><span class="num">1</span><span class="step-title">Film</span><span class="step-summary"></span></button>
+      <div class="step-body">
+        <form id="search-form" class="search">
+          <input id="search-input" type="search" placeholder="Cerca un film…" autocomplete="off" enterkeyhint="search">
+          <button class="btn" type="submit" aria-label="Cerca">Cerca</button>
+        </form>
+        <div id="search-count" class="hint"></div>
+        <div id="search-results" class="results"></div>
+      </div>
+    </section>
+
+    <section class="step" id="step-poster" hidden>
+      <button type="button" class="step-head"><span class="num">2</span><span class="step-title">Copertina</span><span class="step-summary"></span></button>
+      <div class="step-body">
+        <div class="chips" id="poster-filter">
+          <button class="chip active" data-lang="all">Tutte</button>
+          <button class="chip" data-lang="it">Italiane</button>
+          <button class="chip" data-lang="en">Inglesi</button>
+          <button class="chip" data-lang="null">Senza testo</button>
+        </div>
+        <div id="poster-grid" class="poster-grid"></div>
+      </div>
+    </section>
+
+    <section class="step" id="step-where" hidden>
+      <button type="button" class="step-head"><span class="num">3</span><span class="step-title">Dove l'hai visto</span><span class="step-summary"></span></button>
+      <div class="step-body">
+        <div id="platform-grid" class="platform-grid"></div>
+      </div>
+    </section>
+
+    <footer class="credits">
+      <span>Dati da TMDB. Questo sito usa l'API di TMDB ma non è approvato né certificato da TMDB.</span>
+    </footer>
+  </aside>
+
+  <main class="stage" id="stage">
+    <div class="stage-inner" id="stage-inner">
+      <!-- ===================== FOGLIO A4 ===================== -->
+      <article class="sheet" id="sheet">
+        <div class="s-head">
+          <figure class="poster" id="s-poster-wrap">
+            <img id="s-poster" alt="">
+          </figure>
+          <div class="s-info">
+            <h2 class="s-title" id="s-title"></h2>
+            <p class="s-line s-meta" id="s-meta"></p>
+            <p class="s-line" id="s-cast"></p>
+            <p class="s-line s-genres" id="s-genres"></p>
+            <p class="s-plot" id="s-plot"></p>
+            <div class="s-bottom">
+              <div class="s-date">
+                <span class="v-q">Visto il</span>
+                <span class="blank d"></span><span class="slash">/</span><span class="blank d"></span><span class="slash">/</span><span class="blank y"></span>
+              </div>
+              <div class="s-where" id="s-where"></div>
+            </div>
+          </div>
+        </div>
+        <div class="s-verdict">
+          <div class="v-group">
+            <span class="v-q">Piaciuto?</span>
+            <span class="v-opt"><i></i>Sì</span>
+            <span class="v-opt"><i></i>Indifferente</span>
+            <span class="v-opt"><i></i>No</span>
+          </div>
+          <div class="v-group">
+            <span class="v-q">Rivedrei?</span>
+            <span class="v-opt"><i></i>Sì</span>
+            <span class="v-opt"><i></i>Forse</span>
+            <span class="v-opt"><i></i>No</span>
+          </div>
+        </div>
+        <div class="s-review" id="s-review"></div>
+      </article>
+      <!-- ===================================================== -->
+    </div>
+  </main>
+</div>
+
+<div class="print-bar" id="print-bar">
+  <label class="toggle"><input id="opt-color" type="checkbox" checked><span>A colori</span></label>
+  <button id="print-btn" class="btn btn-print" disabled>Stampa</button>
+</div>
+
+<script src="app.js?v=29"></script>
+</body>
+</html>
